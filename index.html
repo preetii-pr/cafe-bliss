@@ -474,6 +474,49 @@
     <p>✉️ cafebliss@email.com</p>
 </section>
 
+<!-- WEATHER MENU -->
+<section id="weather-menu" class="weather-menu">
+    <div class="weather-container">
+
+        <div class="weather-heading">
+            <span class="weather-tag">A TASTE FOR EVERY WEATHER</span>
+            <h2>What's the weather.<br>What's the craving?</h2>
+            <p>Discover something delicious for every kind of day.</p>
+        </div>
+
+        <div class="weather-selector">
+            <button class="weather-btn" onclick="recommendWeather('sunny')">
+                <span class="weather-icon">☀️</span>
+                <span>Sunny</span>
+                <small>Fresh & refreshing</small>
+            </button>
+
+            <button class="weather-btn" onclick="recommendWeather('rainy')">
+                <span class="weather-icon">🌧️</span>
+                <span>Rainy</span>
+                <small>Warm & comforting</small>
+            </button>
+
+            <button class="weather-btn" onclick="recommendWeather('cold')">
+                <span class="weather-icon">❄️</span>
+                <span>Chilly</span>
+                <small>Cozy & indulgent</small>
+            </button>
+        </div>
+
+        <div class="weather-menu-display" id="weather-result">
+            <div class="weather-welcome">
+                <div class="welcome-icon">☕</div>
+                <h3>Your perfect weather menu awaits</h3>
+                <p>Select a weather mood above to explore our Indian
+                and Italian specialties.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+<!-- END WEATHER MENU -->
+
 <footer>
     <p>© 2026 Cafe Bliss. All Rights Reserved.</p>
 </footer>
@@ -551,13 +594,15 @@ function showCartNotification(itemName) {
 // Update cart display
 function updateCart() {
 
-    cartCount = cartItems.filter(function(item) {
-        return item.selected;
-    }).length;
+   cartCount = cartItems.reduce(function(total, item) {
+    return item.selected ? total + (item.quantity || 1) : total;
+}, 0);
 
-    cartTotal = cartItems.reduce(function(total, item) {
-        return item.selected ? total + item.price : total;
-    }, 0);
+cartTotal = cartItems.reduce(function(total, item) {
+    return item.selected
+        ? total + item.price * (item.quantity || 1)
+        : total;
+}, 0);
 
     cartDisplay.textContent = cartCount;
     totalDisplay.textContent = cartTotal;
@@ -583,52 +628,9 @@ function updateCart() {
         itemName.textContent = item.name;
 
         const itemPrice = document.createElement("span");
-        itemPrice.textContent = "₹" + item.price;
+        itemPrice.textContent = "₹" + item.price + "x" +(item.quantity || 1);
 
-        checkbox.addEventListener("change", function() {
-            item.selected = checkbox.checked;
-            updateCart();
-        });
 
-        cartRow.appendChild(checkbox);
-        cartRow.appendChild(itemName);
-        cartRow.appendChild(itemPrice);
-
-        cartItemsDisplay.appendChild(cartRow);
-    });
-}
-
-// Add products to cart
-document.addEventListener("click", function(event) {
-
-    const button = event.target.closest(".add-to-cart");
-
-    if (!button) return;
-
-    const itemName = button.dataset.name;
-    const itemPrice = Number(button.dataset.price);
-
-    const existingItem = cartItems.find(function(item) {
-        return item.name === itemName;
-    });
-
-    if (existingItem) {
-        existingItem.selected = true;
-    } else {
-        cartItems.push({
-            name: itemName,
-            price: itemPrice,
-            selected: true
-        });
-    }
-
-    updateCart();
-
-    button.textContent = "Added";
-
-    showCartNotification(itemName);
-
-});
 // PLACE CUSTOMER ORDER
 console.log("Place Order button found:", document.getElementById("placeOrder"));
 document.getElementById("placeOrder").addEventListener("click", function() {
@@ -874,6 +876,98 @@ document.querySelectorAll(".bh-send-otp").forEach(function(button) {
     });
 
 });
+function recommendWeather(weather) {
+    const result = document.getElementById("weather-result");
+
+    const menus = {
+        sunny: {
+            title: "☀️ Sunny Day — Fresh & Refreshing",
+            indian: [
+                { icon: "🥭", name: "Mango Lassi", desc: "Creamy mango and chilled yogurt.", price: "₹120" },
+                { icon: "🍋", name: "Masala Lemon Soda", desc: "Tangy and refreshing.", price: "₹90" },
+                { icon: "🥗", name: "Paneer Tikka", desc: "Grilled paneer with Indian spices.", price: "₹180" }
+            ],
+            italian: [
+                { icon: "🧋", name: "Iced Latte", desc: "Espresso with chilled milk.", price: "₹150" },
+                { icon: "🍅", name: "Bruschetta", desc: "Tomatoes, herbs and toasted bread.", price: "₹160" },
+                { icon: "🥗", name: "Caprese Salad", desc: "Tomatoes, basil and mozzarella.", price: "₹220" }
+            ]
+        },
+
+        rainy: {
+            title: "🌧️ Rainy Day — Warm & Comforting",
+            indian: [
+                { icon: "☕", name: "Masala Chai", desc: "Spiced tea for cozy moments.", price: "₹80" },
+                { icon: "🍘", name: "Veg Pakora", desc: "Crispy vegetable fritters.", price: "₹120" },
+                { icon: "🥟", name: "Samosa", desc: "Golden pastry with spiced filling.", price: "₹90" }
+            ],
+            italian: [
+                { icon: "☕", name: "Cappuccino", desc: "Espresso with creamy milk foam.", price: "₹140" },
+                { icon: "🥖", name: "Garlic Bread", desc: "Toasted bread with garlic butter.", price: "₹150" },
+                { icon: "🍕", name: "Margherita Pizza", desc: "Tomato, mozzarella and basil.", price: "₹250" }
+            ]
+        },
+
+        cold: {
+            title: "❄️ Chilly Day — Cozy & Indulgent",
+            indian: [
+                { icon: "☕", name: "Adrak Chai", desc: "Ginger-infused hot tea.", price: "₹80" },
+                { icon: "🫓", name: "Paneer Paratha", desc: "Flatbread stuffed with paneer.", price: "₹180" },
+                { icon: "🍫", name: "Hot Chocolate", desc: "Rich and velvety chocolate.", price: "₹150" }
+            ],
+            italian: [
+                { icon: "☕", name: "Hot Mocha", desc: "Espresso blended with chocolate.", price: "₹160" },
+                { icon: "🍝", name: "Mushroom Pasta", desc: "Creamy mushroom pasta.", price: "₹260" },
+                { icon: "🍝", name: "Lasagna", desc: "Layers of pasta, sauce and cheese.", price: "₹280" }
+            ]
+        }
+    };
+
+    const selectedMenu = menus[weather];
+
+    function createCards(items) {
+        return items.map(item => `
+            <div class="weather-food-card">
+                <div class="weather-food-icon">${item.icon}</div>
+                <h5>${item.name}</h5>
+                <p>${item.desc}</p>
+                <span class="weather-price">${item.price}</span>
+            </div>
+        `).join("");
+    }
+
+    result.innerHTML = `
+        <div class="weather-fade">
+            <h3>${selectedMenu.title}</h3>
+
+            <div class="weather-category">
+                <h4>IN Indian Favorites</h4>
+                <div class="weather-food-grid">
+                    ${createCards(selectedMenu.indian)}
+                </div>
+            </div>
+
+            <div class="weather-category">
+                <h4>IN Italian Favorites</h4>
+                <div class="weather-food-grid">
+                    ${createCards(selectedMenu.italian)}
+                </div>
+            </div>
+        </div>
+    `;
+
+    document.querySelectorAll(".weather-btn").forEach(button => {
+        button.classList.remove("active");
+    });
+
+    const clickedButton = document.querySelector(
+        `.weather-btn[onclick="recommendWeather('${weather}')"]`
+    );
+
+    if (clickedButton) {
+        clickedButton.classList.add("active");
+    }
+}
 </script>
 <div id="cart-notification" class="cart-notification">
     Item added to your cart!
