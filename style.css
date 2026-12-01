@@ -1726,211 +1726,95 @@ body.bh-modal-open {
 }
 
 /* ===== END WEATHER MENU ===== */
-/* ===== CONTACT SECTION - PREMIUM DESIGN ===== */
+/* ===== BREW HAVEN NAVY & GOLD MENU THEME ===== */
 
-.contact-section {
-    background:
-        radial-gradient(ellipse at 80% 50%, #253A4A 0%, transparent 45%),
-        #0D1419;
-    color: #F7F4E3;
-    padding: 100px 7%;
-    overflow: hidden;
+.menu {
+    background: #0D1929;
+    color: #F5F0E1;
+    padding: 60px 5%;
 }
 
-.contact-inner {
-    max-width: 1200px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    align-items: center;
-    gap: 60px;
+.menu-category {
+    color: #E0B04F;
+    text-align: center;
+    margin: 40px 0 25px;
+    font-size: 28px;
+    letter-spacing: 1px;
 }
 
-.contact-eyebrow {
-    color: #E0A840;
-    letter-spacing: 5px;
-    font-size: 12px;
+/* Menu cards */
+.menu-card {
+    background: linear-gradient(145deg, #172A43, #0D1929);
+    border: 1px solid rgba(224, 176, 79, 0.35);
+    border-radius: 16px;
+    padding: 22px;
+    color: #F5F0E1;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s ease, box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+/* Card hover */
+.menu-card:hover {
+    transform: translateY(-6px);
+    border-color: #E0B04F;
+    box-shadow: 0 12px 28px rgba(224, 176, 79, 0.15);
+}
+
+/* Card headings */
+.menu-card h3 {
+    color: #E0B04F;
+    margin-bottom: 12px;
+}
+
+/* Description */
+.menu-card p {
+    color: #D0D6DF;
+    line-height: 1.6;
+}
+
+/* Price */
+.menu-card span {
+    color: #F0C66A;
     font-weight: bold;
+    font-size: 18px;
 }
 
-.contact-left h2 {
-    font-size: clamp(38px, 5vw, 65px);
-    line-height: 1.2;
-    margin: 25px 0;
+/* Buttons */
+.menu-card button {
+    background: #D4A64A;
+    color: #0D1929;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
 }
 
-.contact-left h2 span {
-    color: #E0A840;
+.menu-card button:hover {
+    background: #F1CB76;
+    transform: scale(1.04);
 }
+/* ===== FIX INDIAN & CHINESE MENU CARD HEIGHT ===== */
 
-.contact-description {
-    color: #CDC6B6;
-    max-width: 450px;
-    font-size: 16px;
-    line-height: 1.9;
-    margin-bottom: 35px;
-}
-
-.contact-details {
+.menu-container .menu-card {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    justify-content: space-between;
+    height: 100%;
+    box-sizing: border-box;
 }
 
-.contact-link {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    text-decoration: none;
-    color: #F7F4E3;
-    transition: 0.3s;
+.menu-container {
+    align-items: stretch;
 }
 
-.contact-link:hover {
-    transform: translateX(8px);
+.menu-card p {
+    flex-grow: 1;
 }
 
-.contact-symbol {
-    width: 50px;
-    height: 50px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(224, 168, 64, 0.1);
-    border: 1px solid rgba(224, 168, 64, 0.4);
-    border-radius: 50%;
-    color: #E0A840;
-    font-size: 20px;
+/* Keep card padding consistent */
+.menu-container .menu-card {
+    padding: 20px;
 }
-
-.contact-link small {
-    color: #E0A840;
-    letter-spacing: 2px;
-    font-size: 11px;
-}
-
-.contact-link p {
-    margin-top: 5px;
-}
-
-.contact-cta {
-    display: inline-block;
-    margin-top: 40px;
-    padding: 15px 28px;
-    background: #E0A840;
-    color: #0D1419;
-    text-decoration: none;
-    font-weight: bold;
-    letter-spacing: 1px;
-    border-radius: 8px;
-    transition: 0.3s;
-}
-
-.contact-cta:hover {
-    background: #F7F4E3;
-    transform: translateY(-4px);
-}
-
-/* Coffee illustration */
-
-.contact-right {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.coffee-art {
-    position: relative;
-    width: min(420px, 100%);
-    aspect-ratio: 1;
-    border: 1px solid rgba(224, 168, 64, 0.25);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.coffee-ring {
-    position: absolute;
-    inset: 25px;
-    border: 1px dashed rgba(224, 168, 64, 0.4);
-    border-radius: 50%;
-    animation: contactOrbit 25s linear infinite;
-}
-
-.coffee-circle {
-    width: 65%;
-    height: 65%;
-    border-radius: 50%;
-    background: linear-gradient(145deg, #E0A840, #A87527);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 0 80px rgba(224, 168, 64, 0.15);
-}
-
-.coffee-circle span {
-    font-size: clamp(70px, 10vw, 120px);
-    transition: transform 0.5s;
-}
-
-.coffee-art:hover .coffee-circle span {
-    transform: scale(1.12) rotate(-8deg);
-}
-
-.coffee-note {
-    position: absolute;
-    bottom: 5%;
-    right: 0;
-    background: #17232C;
-    border: 1px solid rgba(224, 168, 64, 0.3);
-    padding: 20px 25px;
-    border-radius: 14px;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
-}
-
-.coffee-note span {
-    font-size: 10px;
-    letter-spacing: 3px;
-    color: #E0A840;
-}
-
-.coffee-note h3 {
-    font-size: 23px;
-    line-height: 1.4;
-    margin-top: 10px;
-}
-
-@keyframes contactOrbit {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-@media (max-width: 768px) {
-    .contact-section {
-        padding: 65px 22px;
-    }
-
-    .contact-inner {
-        grid-template-columns: 1fr;
-        gap: 50px;
-    }
-
-    .contact-left h2 {
-        font-size: 40px;
-    }
-
-    .coffee-art {
-        width: 300px;
-    }
-
-    .contact-right {
-        margin-top: 10px;
-    }
-}
-
-/* ===== END PREMIUM CONTACT ===== */
