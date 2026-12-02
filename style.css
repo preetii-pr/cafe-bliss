@@ -153,11 +153,13 @@ url("images/cafe-360.png")center/cover no-repeat;
 /* ===== Menu Items Container ===== */
 .menu-items,
 .menu-container {
-    display: flex;
+    display: grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
     justify-content: center;
     align-items: stretch;
-    gap: 25px;
-    flex-wrap: wrap;
+    gap: 22px;
+    width:100;
+    box-sizing:border-box;
 }
 
 /* ===== Menu Cards ===== */
@@ -166,9 +168,11 @@ url("images/cafe-360.png")center/cover no-repeat;
 .menu .card {
     background-color: var(--cream);
     color: var(--maroon);
-    width: 250px;
-    padding: 25px;
-    margin: 10px;
+    width: 100%;
+    padding: 20px;
+    box-sizing:border-box;
+    padding:20px;
+    margin:0;
     border: 1px solid var(--bronze);
     border-radius: 12px;
     box-shadow: 0 4px 10px rgba(89, 23, 27, 0.12);
@@ -1817,4 +1821,126 @@ body.bh-modal-open {
 /* Keep card padding consistent */
 .menu-container .menu-card {
     padding: 20px;
+}
+/* ===== Uniform Menu Card Size ===== */
+
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    align-items: stretch;
+}
+
+.menu-card {
+    height: 320px;
+    box-sizing: border-box;
+    padding: 22px 18px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    text-align: center;
+}
+
+.menu-card h3 {
+    font-size: 19px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.menu-card p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 10px 0;
+    flex-grow: 1;
+}
+
+.menu-card span {
+    font-size: 19px;
+    font-weight: bold;
+    color: #E0A840;
+}
+
+.menu-card button {
+    margin-top: 12px;
+    width: 100%;
+}
+
+/* Responsive layout */
+@media (max-width: 900px) {
+    .menu-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .menu-container {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-card {
+        height: 300px;
+    }
+}
+/* ===== Fix Menu Card Spacing ===== */
+
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+    margin-bottom: 35px;
+}
+
+.menu-card {
+    height: 280px !important;
+    padding: 18px !important;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start !important;
+    gap: 10px;
+
+    text-align: center;
+}
+
+.menu-card h3 {
+    margin: 0 0 5px;
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.menu-card p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    flex-grow: 0 !important;
+}
+
+.menu-card span {
+    margin-top: auto;
+    font-size: 18px;
+    font-weight: bold;
+    color: #E0A840;
+}
+
+.menu-card button {
+    margin-top: 0 !important;
+    width: 100%;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .menu-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile */
+@media (max-width: 550px) {
+    .menu-container {
+        grid-template-columns: 1fr;
+    }
 }
