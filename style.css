@@ -1,11 +1,20 @@
-/* ===== Cafe Bliss Colour Palette ===== */
+
+   /* ===== BOTANICAL EDITORIAL THEME ===== */
 :root {
-    --maroon: #253A4A;
-    --champagne: #F7F4E3;
-    --bronze: #E0A840;
-    --cream: #CDC6B6;
-    --white: #FFFFFF;
+    --maroon: #173C49;
+    --champagne: #F0E6D9;
+    --bronze: #D95759;
+    --cream: #E5D8CA;
+    --white: #FFF9F2;
+
+    --coral: #D95759;
+    --terracotta: #C9796C;
+    --sage: #A6A69A;
+    --deep-teal: #173C49;
+    --soft-ivory: #F0E6D9;
+    --ink: #303638;
 }
+
 
 /* ===== General Styling ===== */
 * {
@@ -84,7 +93,7 @@ nav ul {
 
     
     background-color: #0D1419;
-background-image: url("background/cafe-hero.jpeg");
+background-image: url("background/flower.jpeg");
 background-position: center;
 background-size: cover;
 background-repeat: no-repeat;
@@ -2040,11 +2049,7 @@ nav {
     background-color: var(#0D1419);
     color: var(--champagne);
 }
-/* TEMPORARY HERO TEST */
-.hero {
-    background: #0D1419 !important;
-    color: #F7F4E3 !important;
-}
+
 /* ===== CAFE BLISS CONTACT SECTION ===== */
 
 .contact-section {
@@ -2063,7 +2068,7 @@ nav {
             rgba(7, 20, 34, 0.68) 48%,
             rgba(7, 20, 34, 0.25) 100%
         ),
-        url("background/contact-bg.jpg");
+        url("background/flower.jpeg");
 
     background-size: cover;
     background-position: center;
@@ -2250,5 +2255,448 @@ nav {
     .contact-footer {
         font-size: 10px;
         letter-spacing: 2px;
+    }
+}
+/* ==========================================
+   CAFE BLISS - BOTANICAL EDITORIAL REDESIGN
+   ========================================== */
+
+/* General website */
+body {
+    background-color: #F0E6D9;
+    color: #303638;
+}
+
+/* Navigation */
+nav {
+    background: #173C49;
+    color: #F0E6D9;
+    border-bottom: 2px solid #C9796C;
+}
+
+nav h1 {
+    color: #F0E6D9;
+    font-family: Georgia, serif;
+    letter-spacing: 1px;
+}
+
+.nav-links a,
+nav a {
+    color: #F0E6D9;
+}
+
+nav a:hover {
+    color: #E88B83;
+}
+
+/* Account button */
+#bh-account-open {
+    background: #D95759;
+    color: #FFF9F2;
+    border: none;
+    border-radius: 25px;
+    padding: 11px 20px;
+}
+
+/* Hero section */
+.hero {
+    position: relative;
+    isolation: isolate;
+    background-color: #173C49;
+    color: #FFF9F2;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        rgba(23, 60, 73, 0.60),
+        rgba(23, 60, 73, 0.72)
+    );
+    z-index: -1;
+}
+
+.hero h1 {
+    color: #F5B1A7;
+    font-family: Georgia, serif;
+}
+
+.hero p {
+    color: #FFF9F2;
+}
+
+/* Main buttons */
+.btn,
+.hero-buttons .btn {
+    background: #D95759;
+    color: #FFF9F2;
+    border: 1px solid #D95759;
+    border-radius: 5px;
+}
+
+.call-btn {
+    background: #173C49;
+    color: #FFF9F2;
+    border-color: #F0E6D9;
+}
+
+.order-btn {
+    background: #C9796C;
+    color: #FFF9F2;
+}
+
+.btn:hover,
+.hero-buttons .btn:hover {
+    background: #173C49;
+    color: #FFF9F2;
+    border-color: #D95759;
+}
+
+/* 360 degree cafe tour */
+.virtual-tour {
+    background: #173C49;
+    color: #F0E6D9;
+}
+
+.tour-label,
+.tour-heading h2 {
+    color: #E88B83;
+}
+
+.tour-frame {
+    background: #E5D8CA;
+    border-color: #C9796C;
+}
+
+#cafe-panorama {
+    background: #A6A69A;
+}
+
+.tour-hint {
+    color: #173C49;
+}
+
+/* Menu section */
+.menu {
+    background: #F0E6D9;
+    color: #173C49;
+    border: none;
+}
+
+.menu h2 {
+    color: #173C49;
+    font-family: Georgia, serif;
+}
+
+.menu > p {
+    color: #77756D;
+}
+
+/* Menu category headings */
+.menu-category,
+.menu-category h2 {
+    color: #D95759;
+    font-family: Georgia, serif;
+    text-align: center;
+    margin: 35px 0 20px;
+}
+
+/* Four cards per row */
+.menu-container,
+.menu-items,
+.indian-menu,
+.chinese-menu {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    max-width: 1400px;
+    margin: 20px auto;
+    padding: 0 20px;
+    gap: 22px;
+    align-items: stretch;
+}
+
+/* Menu cards */
+.menu-card,
+.menu-item,
+.menu .card {
+    display: flex;
+    flex-direction: column;
+    background: #FFF9F2;
+    color: #303638;
+    border: 1px solid #D8B6A8;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 5px 18px rgba(75, 55, 48, 0.07);
+    transition: 0.3s ease;
+}
+
+.menu-card:hover,
+.menu-item:hover {
+    transform: translateY(-6px);
+    border-color: #D95759;
+    box-shadow: 0 12px 25px rgba(75, 55, 48, 0.13);
+}
+
+.menu-card h3 {
+    color: #173C49;
+    font-family: Georgia, serif;
+}
+
+.menu-card p {
+    color: #77756D;
+    line-height: 1.7;
+}
+
+.menu-card span {
+    color: #D95759;
+    font-weight: bold;
+    margin-top: auto;
+    padding-top: 15px;
+}
+
+/* Add to cart buttons */
+.add-to-cart {
+    background: #173C49;
+    color: #FFF9F2;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 6px;
+    margin-top: 15px;
+}
+
+.add-to-cart:hover {
+    background: #D95759;
+}
+
+/* Ordering section */
+.ordering-section {
+    background: #E5D8CA;
+    color: #173C49;
+    padding: 60px 20px;
+}
+
+.ordering-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.ordering-section h2 {
+    font-family: Georgia, serif;
+    color: #173C49;
+}
+
+.ordering-section input,
+.ordering-section select,
+.ordering-section textarea {
+    background: #FFF9F2;
+    color: #303638;
+    border: 1px solid #C8A99C;
+    border-radius: 7px;
+    padding: 12px;
+    max-width: 100%;
+}
+
+.category-btn,
+#clearCart,
+#placeOrder {
+    background: #173C49;
+    color: #FFF9F2;
+    border: none;
+    border-radius: 6px;
+    padding: 11px 18px;
+}
+
+.category-btn.active,
+.category-btn:hover,
+#placeOrder:hover {
+    background: #D95759;
+}
+
+.cart-section,
+.customer-details,
+.order-history {
+    background: #F0E6D9;
+    border: 1px solid #D8B6A8;
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 25px;
+}
+
+/* Contact section */
+.contact-section {
+    position: relative;
+    background: #173C49;
+    color: #FFF9F2;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.contact-tag {
+    color: #E88B83;
+    letter-spacing: 3px;
+}
+
+.contact-section h2 {
+    color: #FFF9F2;
+    font-family: Georgia, serif;
+}
+
+.contact-section h2 span {
+    color: #E88B83;
+}
+
+.contact-description {
+    color: #E5D8CA;
+}
+
+.contact-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    max-width: 1000px;
+    margin: 40px auto;
+}
+
+.contact-card {
+    background: rgba(255, 249, 242, 0.09);
+    border: 1px solid #C9796C;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.contact-card h3 {
+    color: #F5B1A7;
+}
+
+.contact-card p,
+.contact-card a {
+    color: #FFF9F2;
+}
+
+.contact-icon {
+    color: #E88B83;
+    font-size: 30px;
+}
+
+.contact-button {
+    display: inline-block;
+    background: #D95759;
+    color: #FFF9F2;
+    padding: 14px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.contact-button:hover {
+    background: #C9796C;
+}
+
+.contact-footer {
+    color: #E5D8CA;
+    margin-top: 55px;
+}
+
+.contact-footer span {
+    color: #E88B83;
+}
+
+/* Weather recommendation section */
+.weather-menu {
+    background: #F0E6D9;
+    color: #173C49;
+    padding: 65px 20px;
+}
+
+.weather-heading h2 {
+    color: #173C49;
+    font-family: Georgia, serif;
+}
+
+.weather-tag {
+    color: #D95759;
+    letter-spacing: 2px;
+}
+
+.weather-selector {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.weather-btn {
+    background: #FFF9F2;
+    color: #173C49;
+    border: 1px solid #C9796C;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.weather-btn:hover {
+    background: #173C49;
+    color: #FFF9F2;
+}
+
+.weather-menu-display {
+    background: #E5D8CA;
+    border: 1px solid #D8B6A8;
+    border-radius: 12px;
+    padding: 30px;
+    margin-top: 30px;
+}
+
+/* Footer */
+footer {
+    background: #173C49;
+    color: #F0E6D9;
+    border-top: 2px solid #C9796C;
+}
+
+/* Back to top */
+#backToTop {
+    background: #D95759;
+    color: #FFF9F2;
+    border: 1px solid #C9796C;
+}
+
+#backToTop:hover {
+    background: #173C49;
+    color: #FFF9F2;
+}
+
+/* Responsive layout */
+@media (max-width: 900px) {
+    .menu-container,
+    .menu-items,
+    .indian-menu,
+    .chinese-menu {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .menu-container,
+    .menu-items,
+    .indian-menu,
+    .chinese-menu {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-section {
+        padding: 55px 16px;
+    }
+
+    .weather-selector {
+        flex-direction: column;
+    }
+
+    .weather-btn {
+        width: 100%;
     }
 }
