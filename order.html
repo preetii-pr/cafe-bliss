@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swadify - Table Order</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;color:#2b1a10;background:#1c1008 url("cafe-bg.jpg") center/cover fixed}
+main{max-width:520px;margin:auto;padding:16px}
+h1{color:#fff4dc;font-family:Georgia,serif;text-align:center}
+section{background:#fffaf0;border-radius:12px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 10px;font:bold 20px Georgia,serif}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #eee}
+button{background:#c99a2e;border:0;border-radius:8px;padding:9px 14px;font-weight:bold;cursor:pointer}
+input,select{padding:9px;border:1px solid #bbb;border-radius:8px;font-size:16px;max-width:100%}
+#qr{display:flex;justify-content:center;margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+<h1 id="title">Swadify</h1>
+<section>
+  <h2>Who's at the table?</h2>
+  <input id="name" placeholder="Friend's name" maxlength="20"> <button id="addName">Add</button>
+  <p id="people"></p>
+</section>
+<section>
+  <h2>Menu</h2>
+  <p>Ordering for <select id="who"><option>Shared</option></select></p>
+  <div id="menu"></div>
+</section>
+<section>
+  <h2>Order</h2>
+  <div id="cart"></div>
+  <h2 style="margin-top:14px">Bill split</h2>
+  <div id="split"></div>
+</section>
+<section>
+  <h2>Table QR code</h2>
+  <p>Scan to open this table's order page.</p>
+  <div id="qr"></div>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// Change items and prices here
+const MENU = [["Cappuccino",149],["Iced Caramel Latte",179],["Cafe Mocha",169],["Classic Espresso",99],
+  ["Chocolate Cake",149],["Butter Croissant",129],["Cheesecake",179],["Chocolate Brownie",139]];
+const table = new URLSearchParams(location.search).get("table") || "1";
+const KEY = "swadify-table-" + table;
+let data = {people: [], items: []};
+try { data = JSON.parse(localStorage.getItem(KEY)) || data; } catch (e) {}
+const $ = id => document.getElementById(id);
+function row(box, text, label, action) {
+  const d = document.createElement("div"), s = document.createElement("span");
+  d.className = "row"; s.textContent = text; d.append(s);
+  if (label) { const b = document.createElement("button"); b.textContent = label; b.onclick = action; d.append(b); }
+  box.append(d);
+}
+function render() {
+  try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+  $("people").textContent = data.people.join(", ");
+  const chosen = $("who").value;
+  $("who").replaceChildren(...["Shared", ...data.people].map(n => new Option(n)));
+  $("who").value = chosen || "Shared";
+  $("cart").replaceChildren(); $("split").replaceChildren();
+  data.items.forEach((it, i) => row($("cart"), `${it.name} (${it.who}) ₹${it.price}`, "Remove",
+    () => { data.items.splice(i, 1); render(); }));
+  const total = data.items.reduce((t, i) => t + i.price, 0);
+  const shared = data.items.filter(i => i.who === "Shared").reduce((t, i) => t + i.price, 0);
+  const n = data.people.length;
+  // work in paise so the shares add up exactly to the total
+  const paise = shared * 100;
+  data.people.forEach((p, k) => {
+    const own = data.items.filter(i => i.who === p).reduce((t, i) => t + i.price, 0);
+    const share = Math.floor(paise / n) + (k < paise % n ? 1 : 0);
+    row($("split"), `${p}: ₹${((own * 100 + share) / 100).toFixed(2)}`);
+  });
+  if (!n) row($("split"), "Add names to split the bill.");
+  row($("split"), `Total: ₹${total}`);
+}
+$("addName").onclick = () => {
+  const n = $("name").value.trim();
+  if (n && n !== "Shared" && !data.people.includes(n)) data.people.push(n);
+  $("name").value = ""; render();
+};
+MENU.forEach(([name, price]) => row($("menu"), `${name} ₹${price}`, "Add",
+  () => { data.items.push({name, price, who: $("who").value}); render(); }));
+$("title").textContent = "Swadify · Table " + table;
+render();
+if (window.QRCode) new QRCode($("qr"), {text: location.href.split("?")[0] + "?table=" + encodeURIComponent(table), width: 180, height: 180});
+else $("qr").textContent = "QR code needs an internet connection.";
+</script>
+</body>
+</html>
