@@ -1,18 +1,18 @@
 
-   /* ===== BOTANICAL EDITORIAL THEME ===== */
+   /* ===== WARM CAFE THEME ===== */
 :root {
-    --maroon: #173C49;
-    --champagne: #F0E6D9;
-    --bronze: #D95759;
-    --cream: #E5D8CA;
-    --white: #FFF9F2;
+    --maroon: #3B2316;
+    --champagne: #F5EADB;
+    --bronze: #A65A24;
+    --cream: #EAD9C0;
+    --white: #FFF8EC;
 
-    --coral: #D95759;
-    --terracotta: #C9796C;
-    --sage: #A6A69A;
-    --deep-teal: #173C49;
-    --soft-ivory: #F0E6D9;
-    --ink: #303638;
+    --coral: #A65A24;
+    --terracotta: #B9824F;
+    --sage: #B59C80;
+    --deep-teal: #3B2316;
+    --soft-ivory: #F5EADB;
+    --ink: #3A2B22;
 }
 
 
@@ -38,7 +38,7 @@ nav {
     justify-content: space-between;
     align-items: center;
     padding: 20px 40px;
-    background-color: #0D1419;
+    background-color: #1C110B;
     color: var(--champagne);
 }
 
@@ -92,8 +92,7 @@ nav ul {
     text-align: center;
 
     
-    background-color: #0D1419;
-background-image: url("background/flower.jpeg");
+    background-color: #1C110B;
 background-position: center;
 background-size: cover;
 background-repeat: no-repeat;
@@ -130,7 +129,7 @@ background-repeat: no-repeat;
     display: inline-block;
     padding: 13px 25px;
     background: #E0A840;
-    color: #0D1419;
+    color: #1C110B;
     text-decoration: none;
     border-radius: 6px;
     font-weight: bold;
@@ -187,7 +186,7 @@ background-repeat: no-repeat;
     background-color: var(--bronze);
     color: var(--maroon);
     transform: translateY(-4px);
-    box-shadow: 0 8px 18px rgba(89, 23, 27, 0.25);
+    box-shadow: 0 8px 18px rgba(90, 50, 24, 0.25);
 }
 
 /* ===== Menu Section ===== */
@@ -195,8 +194,8 @@ background-repeat: no-repeat;
     padding: 60px 20px;
     text-align: center;
     background-color: #F7F4E3;
-    color: #253A4A;
-    border: 1px solid #CDC6B6;
+    color: #4A2E1E;
+    border: 1px solid #D9C6A8;
 }
 
 .menu h2,
@@ -232,7 +231,7 @@ background-repeat: no-repeat;
     margin:0;
     border: 1px solid var(--bronze);
     border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(89, 23, 27, 0.12);
+    box-shadow: 0 4px 10px rgba(90, 50, 24, 0.12);
     transition:
         transform 0.35s ease,
         box-shadow 0.35s ease;
@@ -268,7 +267,7 @@ background-repeat: no-repeat;
 .menu-card:hover,
 .menu .card:hover {
     transform: translateY(-8px) scale(1.02);
-    box-shadow: 0 14px 30px rgba(89, 23, 27, 0.22);
+    box-shadow: 0 14px 30px rgba(90, 50, 24, 0.22);
 }
 
 /* ===== Menu Image Zoom ===== */
@@ -305,7 +304,7 @@ background-repeat: no-repeat;
 .menu-card .btn:hover {
     transform: translateY(-2px);
     filter: brightness(1.05);
-    box-shadow: 0 5px 12px rgba(89, 23, 27, 0.18);
+    box-shadow: 0 5px 12px rgba(90, 50, 24, 0.18);
 }
 
 /* ===== About Section ===== */
@@ -349,7 +348,7 @@ background-repeat: no-repeat;
 footer {
     padding: 20px;
     text-align: center;
-    background-color: #0D1419;
+    background-color: #1C110B;
     color: #F7F4E3;
 }
 
@@ -488,7 +487,7 @@ footer {
 
 /* Keep the navbar clean and luxurious */
 nav {
-    background-color: #0D1419;
+    background-color: #1C110B;
     border-bottom: 2px solid #E0A840;
 }
 
@@ -538,7 +537,7 @@ nav {
         ),
         url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=85")
         center / cover no-repeat;
-    color: #253A4A;
+    color: #4A2E1E;
 }
 
 /* Preserve the menu card layout */
@@ -555,7 +554,7 @@ nav {
 .menu-item,
 .menu .card {
     background-color: #F7F4E3;
-    color: #253A4A;
+    color: #4A2E1E;
     border: 1px solid #E0A840;
     border-radius: 12px;
 }
@@ -564,8 +563,8 @@ nav {
 .about {
     background:
         linear-gradient(
-            rgba(13, 20, 25, 0.76),
-            rgba(13, 20, 25, 0.76)
+            rgba(28, 17, 11, 0.76),
+            rgba(28, 17, 11, 0.76)
         ),
         url("https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1600&q=85")
         center / cover no-repeat;
@@ -581,8 +580,8 @@ nav {
 .contact {
     background:
         linear-gradient(
-            rgba(37, 58, 74, 0.86),
-            rgba(13, 20, 25, 0.90)
+            rgba(74, 46, 30, 0.86),
+            rgba(28, 17, 11, 0.90)
         ),
         url("https://images.unsplash.com/photo-1517248135467-4b7edcad34c4?auto=format&fit=crop&w=1600&q=85")
         center / cover no-repeat;
@@ -596,7 +595,7 @@ nav {
 
 /* ===== Footer: Midnight Navy ===== */
 footer {
-    background-color: #0D1419;
+    background-color: #1C110B;
     color: #F7F4E3;
     border-top: 2px solid #E0A840;
 }
@@ -870,7 +869,7 @@ nav a:hover {
 .menu .card:hover {
     transform: translateY(-6px);
     border-color: #E0A840;
-    box-shadow: 0 12px 28px rgba(13, 20, 25, 0.2);
+    box-shadow: 0 12px 28px rgba(28, 17, 11, 0.2);
 }
 
 /* Coffee and food images: gentle zoom */
@@ -912,7 +911,7 @@ nav a:hover {
 #backToTop:hover {
     transform: translateY(-4px);
     background-color: #E0A840;
-    color: #0D1419;
+    color: #1C110B;
 }
 
 /* Entrance animation */
@@ -967,14 +966,14 @@ nav a:hover {
 }
 
 .call-btn {
-    background: #253A4A;
+    background: #4A2E1E;
     color: #F7F4E3;
     border: 1px solid #E0A840;
 }
 
 .order-btn {
     background: #E0A840;
-    color: #0D1419;
+    color: #1C110B;
 }
 
 @media (max-width: 480px) {
@@ -990,7 +989,7 @@ nav a:hover {
 
 .virtual-tour {
     padding: 60px 20px;
-    background: #0D1419;
+    background: #1C110B;
     color: #F7F4E3;
     text-align: center;
 }
@@ -1013,7 +1012,7 @@ nav a:hover {
 }
 
 .tour-heading > p:last-child {
-    color: #CDC6B6;
+    color: #D9C6A8;
     line-height: 1.7;
 }
 
@@ -1023,7 +1022,7 @@ nav a:hover {
     padding: 8px;
     border: 1px solid #E0A840;
     border-radius: 16px;
-    background: #253A4A;
+    background: #4A2E1E;
     box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
     overflow: hidden;
 }
@@ -1031,7 +1030,7 @@ nav a:hover {
 #cafe-panorama {
     width: 100%;
     height: 480px;
-    background: #253A4A;
+    background: #4A2E1E;
     border-radius: 10px;
 }
 
@@ -1183,7 +1182,7 @@ button:active,
     position: fixed;
     bottom: 30px;
     right: 30px;
-    background: #253A4A;
+    background: #4A2E1E;
     color: #F7F4E3;
     padding: 16px 24px;
     border-left: 4px solid #E0A840;
@@ -1214,7 +1213,7 @@ button:active,
 
 .cart-section {
     padding: 70px 20px;
-    background: #0D1419;
+    background: #1C110B;
     color: #F7F4E3;
 }
 
@@ -1222,7 +1221,7 @@ button:active,
     max-width: 850px;
     margin: auto;
     padding: 35px;
-    background: #253A4A;
+    background: #4A2E1E;
     border: 1px solid #E0A840;
     border-radius: 15px;
 }
@@ -1243,12 +1242,12 @@ button:active,
     align-items: center;
     gap: 15px;
     padding: 18px 0;
-    border-bottom: 1px solid #CDC6B6;
+    border-bottom: 1px solid #D9C6A8;
 }
 
 .cart-item p {
     margin-top: 5px;
-    color: #CDC6B6;
+    color: #D9C6A8;
 }
 
 .quantity-controls {
@@ -1260,7 +1259,7 @@ button:active,
 .quantity-controls button {
     padding: 6px 12px;
     background: #E0A840;
-    color: #0D1419;
+    color: #1C110B;
     border: none;
     border-radius: 5px;
     cursor: pointer;
@@ -1282,7 +1281,7 @@ button:active,
     padding: 15px;
     margin-top: 25px;
     background: #E0A840;
-    color: #0D1419;
+    color: #1C110B;
     border: none;
     border-radius: 8px;
     font-size: 16px;
@@ -1314,7 +1313,7 @@ button:active,
 /* CUSTOMER ORDERING SECTION */
 
 .ordering-section {
-    background: #0D1419;
+    background: #1C110B;
     color: #F7F4E3;
     padding: 70px 8%;
     text-align: center;
@@ -1339,7 +1338,7 @@ button:active,
     margin: 12px 0;
     border: 1px solid #E0A840;
     border-radius: 8px;
-    background: #253A4A;
+    background: #4A2E1E;
     color: white;
     box-sizing: border-box;
 }
@@ -1357,7 +1356,7 @@ button:active,
 #placeOrder {
     padding: 12px 22px;
     background: #E0A840;
-    color: #0D1419;
+    color: #1C110B;
     border: none;
     border-radius: 8px;
     cursor: pointer;
@@ -1376,7 +1375,7 @@ button:active,
 }
 
 .order-card {
-    background: #253A4A;
+    background: #4A2E1E;
     padding: 20px;
     border-radius: 12px;
     border: 1px solid #E0A840;
@@ -1389,7 +1388,7 @@ button:active,
 .order-card button,
 .quantity-controls button {
     background: #E0A840;
-    color: #0D1419;
+    color: #1C110B;
     border: none;
     padding: 9px 15px;
     border-radius: 6px;
@@ -1399,7 +1398,7 @@ button:active,
 .cart-section,
 .customer-details,
 .order-history {
-    background: #253A4A;
+    background: #4A2E1E;
     padding: 25px;
     margin-top: 35px;
     border-radius: 12px;
@@ -1411,7 +1410,7 @@ button:active,
     align-items: center;
     gap: 10px;
     padding: 12px;
-    border-bottom: 1px solid #CDC6B6;
+    border-bottom: 1px solid #D9C6A8;
     flex-wrap: wrap;
 }
 
@@ -1422,7 +1421,7 @@ button:active,
 }
 
 .remove-item {
-    background: #B94A48 !important;
+    background: #9C3F25 !important;
     color: white !important;
 }
 
@@ -1463,7 +1462,7 @@ button:active,
 }
 
 .bh-modal-content {
-    background: #0D1419;
+    background: #1C110B;
     color: #F7F4E3;
     width: 100%;
     max-width: 430px;
@@ -1484,7 +1483,7 @@ button:active,
 }
 
 .bh-subtitle {
-    color: #CDC6B6;
+    color: #D9C6A8;
     margin-bottom: 25px;
 }
 
@@ -1510,7 +1509,7 @@ button:active,
 .bh-method {
     flex: 1;
     padding: 11px;
-    background: #253A4A;
+    background: #4A2E1E;
     border: 1px solid transparent;
     color: #F7F4E3;
     cursor: pointer;
@@ -1520,7 +1519,7 @@ button:active,
 .bh-tab.active,
 .bh-method.active {
     background: #E0A840;
-    color: #0D1419;
+    color: #1C110B;
     font-weight: bold;
 }
 
@@ -1534,8 +1533,8 @@ button:active,
     padding: 13px;
     margin-bottom: 14px;
     background: #F7F4E3;
-    color: #0D1419;
-    border: 1px solid #CDC6B6;
+    color: #1C110B;
+    border: 1px solid #D9C6A8;
     border-radius: 6px;
     box-sizing: border-box;
 }
@@ -1558,7 +1557,7 @@ button:active,
     top: 9px;
     border: none;
     background: transparent;
-    color: #253A4A;
+    color: #4A2E1E;
     cursor: pointer;
 }
 
@@ -1575,7 +1574,7 @@ button:active,
     width: 100%;
     padding: 13px;
     background: #E0A840;
-    color: #0D1419;
+    color: #1C110B;
     border: none;
     border-radius: 7px;
     font-weight: bold;
@@ -1607,7 +1606,7 @@ body.bh-modal-open {
 
 .weather-menu {
     padding: 80px 20px;
-    background: #0D1419;
+    background: #1C110B;
     color: #F7F4E3;
     text-align: center;
 }
@@ -1635,7 +1634,7 @@ body.bh-modal-open {
 }
 
 .weather-heading p {
-    color: #CDC6B6;
+    color: #D9C6A8;
 }
 
 .weather-selector {
@@ -1646,7 +1645,7 @@ body.bh-modal-open {
 }
 
 .weather-btn {
-    background: #253A4A;
+    background: #4A2E1E;
     border: 1px solid rgba(224, 168, 64, 0.3);
     color: #F7F4E3;
     padding: 25px 15px;
@@ -1658,12 +1657,12 @@ body.bh-modal-open {
 .weather-btn:hover {
     transform: translateY(-6px);
     border-color: #E0A840;
-    background: #304B5D;
+    background: #6B442B;
 }
 
 .weather-btn.active {
     background: #E0A840;
-    color: #0D1419;
+    color: #1C110B;
     border-color: #E0A840;
 }
 
@@ -1685,7 +1684,7 @@ body.bh-modal-open {
 }
 
 .weather-menu-display {
-    background: #17232C;
+    background: #261710;
     border-radius: 22px;
     padding: 30px;
     border: 1px solid rgba(224, 168, 64, 0.2);
@@ -1706,7 +1705,7 @@ body.bh-modal-open {
 }
 
 .weather-welcome p {
-    color: #CDC6B6;
+    color: #D9C6A8;
 }
 
 .weather-menu-display h3 {
@@ -1731,7 +1730,7 @@ body.bh-modal-open {
 }
 
 .weather-food-card {
-    background: #253A4A;
+    background: #4A2E1E;
     border-radius: 16px;
     padding: 22px 15px;
     border: 1px solid rgba(224, 168, 64, 0.15);
@@ -1754,7 +1753,7 @@ body.bh-modal-open {
 }
 
 .weather-food-card p {
-    color: #CDC6B6;
+    color: #D9C6A8;
     font-size: 14px;
     line-height: 1.6;
 }
@@ -1804,7 +1803,7 @@ body.bh-modal-open {
 /* ===== BREW HAVEN NAVY & GOLD MENU THEME ===== */
 
 .menu {
-    background: #0D1929;
+    background: #21140D;
     color: #F5F0E1;
     padding: 60px 5%;
 }
@@ -1819,7 +1818,7 @@ body.bh-modal-open {
 
 /* Menu cards */
 .menu-card {
-    background: linear-gradient(145deg, #172A43, #0D1929);
+    background: linear-gradient(145deg, #3A2417, #21140D);
     border: 1px solid rgba(224, 176, 79, 0.35);
     border-radius: 16px;
     padding: 22px;
@@ -1844,7 +1843,7 @@ body.bh-modal-open {
 
 /* Description */
 .menu-card p {
-    color: #D0D6DF;
+    color: #E3D5C3;
     line-height: 1.6;
 }
 
@@ -1858,7 +1857,7 @@ body.bh-modal-open {
 /* Buttons */
 .menu-card button {
     background: #D4A64A;
-    color: #0D1929;
+    color: #21140D;
     border: none;
     border-radius: 8px;
     padding: 10px 16px;
@@ -2017,10 +2016,10 @@ body.bh-modal-open {
 }
 /* ===== Cafe Bliss Colour Palette ===== */
 :root {
-    --maroon: #253A4A;
+    --maroon: #4A2E1E;
     --champagne: #F7F4E3;
     --bronze: #E0A840;
-    --cream: #CDC6B6;
+    --cream: #D9C6A8;
     --white: #FFFFFF;
 }
 
@@ -2046,7 +2045,7 @@ nav {
     justify-content: space-between;
     align-items: center;
     padding: 20px 40px;
-    background-color: var(#0D1419);
+    background-color: #1C110B;
     color: var(--champagne);
 }
 
@@ -2064,11 +2063,11 @@ nav {
     background:
         linear-gradient(
             90deg,
-            rgba(7, 20, 34, 0.88) 0%,
-            rgba(7, 20, 34, 0.68) 48%,
-            rgba(7, 20, 34, 0.25) 100%
+            rgba(24, 13, 7, 0.88) 0%,
+            rgba(24, 13, 7, 0.68) 48%,
+            rgba(24, 13, 7, 0.25) 100%
         ),
-        url("background/flower.jpeg");
+        url("images/swadify-hero.png");
 
     background-size: cover;
     background-position: center;
@@ -2085,7 +2084,7 @@ nav {
     position: absolute;
     inset: 0;
 
-    background: rgba(10, 28, 46, 0.16);
+    background: rgba(40, 23, 13, 0.16);
     backdrop-filter: blur(1px);
 
     pointer-events: none;
@@ -2137,7 +2136,7 @@ nav {
     padding: 28px 18px;
     text-align: center;
 
-    background: rgba(7, 20, 34, 0.65);
+    background: rgba(24, 13, 7, 0.65);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
 
@@ -2150,7 +2149,7 @@ nav {
 
 .contact-card:hover {
     transform: translateY(-7px);
-    background: rgba(13, 35, 54, 0.85);
+    background: rgba(50, 29, 17, 0.85);
 }
 
 .contact-icon {
@@ -2189,7 +2188,7 @@ nav {
     padding: 17px 32px;
 
     background: #E0A840;
-    color: #0D1419;
+    color: #1C110B;
 
     border-radius: 40px;
     text-decoration: none;
@@ -2263,36 +2262,36 @@ nav {
 
 /* General website */
 body {
-    background-color: #F0E6D9;
-    color: #303638;
+    background-color: #F5EADB;
+    color: #3A2B22;
 }
 
 /* Navigation */
 nav {
-    background: #173C49;
-    color: #F0E6D9;
-    border-bottom: 2px solid #C9796C;
+    background: #3B2316;
+    color: #F5EADB;
+    border-bottom: 2px solid #B9824F;
 }
 
 nav h1 {
-    color: #F0E6D9;
+    color: #F5EADB;
     font-family: Georgia, serif;
     letter-spacing: 1px;
 }
 
 .nav-links a,
 nav a {
-    color: #F0E6D9;
+    color: #F5EADB;
 }
 
 nav a:hover {
-    color: #E88B83;
+    color: #D99A4E;
 }
 
 /* Account button */
 #bh-account-open {
-    background: #D95759;
-    color: #FFF9F2;
+    background: #A65A24;
+    color: #FFF8EC;
     border: none;
     border-radius: 25px;
     padding: 11px 20px;
@@ -2301,110 +2300,86 @@ nav a:hover {
 /* Hero section */
 /* SWADIFY HERO SECTION */
 
-.hero {
-    position: relative;
-    isolation: isolate;
-    min-height: 85vh;
-    background-image: url("images/swadify-hero.jpg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    color: #29231F;
-}
-
-.hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        90deg,
-        rgba(248, 235, 221, 0.96) 0%,
-        rgba(248, 235, 221, 0.82) 40%,
-        rgba(248, 235, 221, 0.10) 100%
-    );
-    z-index: -1;
-}
-
 .hero h1 {
-    color: #F5B1A7;
+    color: #FFF1DA;
     font-family: Georgia, serif;
 }
 
 .hero p {
-    color: #FFF9F2;
+    color: #FFF8EC;
 }
 
 /* Main buttons */
 .btn,
 .hero-buttons .btn {
-    background: #D95759;
-    color: #FFF9F2;
-    border: 1px solid #D95759;
+    background: #A65A24;
+    color: #FFF8EC;
+    border: 1px solid #A65A24;
     border-radius: 5px;
 }
 
 .call-btn {
-    background: #173C49;
-    color: #FFF9F2;
-    border-color: #F0E6D9;
+    background: #3B2316;
+    color: #FFF8EC;
+    border-color: #F5EADB;
 }
 
 .order-btn {
-    background: #C9796C;
-    color: #FFF9F2;
+    background: #B9824F;
+    color: #FFF8EC;
 }
 
 .btn:hover,
 .hero-buttons .btn:hover {
-    background: #173C49;
-    color: #FFF9F2;
-    border-color: #D95759;
+    background: #3B2316;
+    color: #FFF8EC;
+    border-color: #A65A24;
 }
 
 /* 360 degree cafe tour */
 .virtual-tour {
-    background: #173C49;
-    color: #F0E6D9;
+    background: #3B2316;
+    color: #F5EADB;
 }
 
 .tour-label,
 .tour-heading h2 {
-    color: #E88B83;
+    color: #D99A4E;
 }
 
 .tour-frame {
-    background: #E5D8CA;
-    border-color: #C9796C;
+    background: #EAD9C0;
+    border-color: #B9824F;
 }
 
 #cafe-panorama {
-    background: #A6A69A;
+    background: #B59C80;
 }
 
 .tour-hint {
-    color: #173C49;
+    color: #3B2316;
 }
 
 /* Menu section */
 .menu {
-    background: #F0E6D9;
-    color: #173C49;
+    background: #F5EADB;
+    color: #3B2316;
     border: none;
 }
 
 .menu h2 {
-    color: #173C49;
+    color: #3B2316;
     font-family: Georgia, serif;
 }
 
 .menu > p {
-    color: #77756D;
+    color: #7D6A58;
 }
 
 /* Menu category headings */
 .menu-category,
 .menu-category h2 {
-    color: #D95759;
+    color: #A65A24;
     font-family: Georgia, serif;
     text-align: center;
     margin: 35px 0 20px;
@@ -2431,34 +2406,34 @@ nav a:hover {
 .menu .card {
     display: flex;
     flex-direction: column;
-    background: #FFF9F2;
-    color: #303638;
-    border: 1px solid #D8B6A8;
+    background: #FFF8EC;
+    color: #3A2B22;
+    border: 1px solid #DDBF98;
     border-radius: 12px;
     padding: 22px;
-    box-shadow: 0 5px 18px rgba(75, 55, 48, 0.07);
+    box-shadow: 0 5px 18px rgba(75, 52, 36, 0.07);
     transition: 0.3s ease;
 }
 
 .menu-card:hover,
 .menu-item:hover {
     transform: translateY(-6px);
-    border-color: #D95759;
-    box-shadow: 0 12px 25px rgba(75, 55, 48, 0.13);
+    border-color: #A65A24;
+    box-shadow: 0 12px 25px rgba(75, 52, 36, 0.13);
 }
 
 .menu-card h3 {
-    color: #173C49;
+    color: #3B2316;
     font-family: Georgia, serif;
 }
 
 .menu-card p {
-    color: #77756D;
+    color: #7D6A58;
     line-height: 1.7;
 }
 
 .menu-card span {
-    color: #D95759;
+    color: #A65A24;
     font-weight: bold;
     margin-top: auto;
     padding-top: 15px;
@@ -2466,8 +2441,8 @@ nav a:hover {
 
 /* Add to cart buttons */
 .add-to-cart {
-    background: #173C49;
-    color: #FFF9F2;
+    background: #3B2316;
+    color: #FFF8EC;
     border: none;
     padding: 11px 16px;
     border-radius: 6px;
@@ -2475,13 +2450,13 @@ nav a:hover {
 }
 
 .add-to-cart:hover {
-    background: #D95759;
+    background: #A65A24;
 }
 
 /* Ordering section */
 .ordering-section {
-    background: #E5D8CA;
-    color: #173C49;
+    background: #EAD9C0;
+    color: #3B2316;
     padding: 60px 20px;
 }
 
@@ -2492,15 +2467,15 @@ nav a:hover {
 
 .ordering-section h2 {
     font-family: Georgia, serif;
-    color: #173C49;
+    color: #3B2316;
 }
 
 .ordering-section input,
 .ordering-section select,
 .ordering-section textarea {
-    background: #FFF9F2;
-    color: #303638;
-    border: 1px solid #C8A99C;
+    background: #FFF8EC;
+    color: #3A2B22;
+    border: 1px solid #C9A57E;
     border-radius: 7px;
     padding: 12px;
     max-width: 100%;
@@ -2509,8 +2484,8 @@ nav a:hover {
 .category-btn,
 #clearCart,
 #placeOrder {
-    background: #173C49;
-    color: #FFF9F2;
+    background: #3B2316;
+    color: #FFF8EC;
     border: none;
     border-radius: 6px;
     padding: 11px 18px;
@@ -2519,14 +2494,14 @@ nav a:hover {
 .category-btn.active,
 .category-btn:hover,
 #placeOrder:hover {
-    background: #D95759;
+    background: #A65A24;
 }
 
 .cart-section,
 .customer-details,
 .order-history {
-    background: #F0E6D9;
-    border: 1px solid #D8B6A8;
+    background: #F5EADB;
+    border: 1px solid #DDBF98;
     border-radius: 12px;
     padding: 24px;
     margin-top: 25px;
@@ -2535,28 +2510,28 @@ nav a:hover {
 /* Contact section */
 .contact-section {
     position: relative;
-    background: #173C49;
-    color: #FFF9F2;
+    background: #3B2316;
+    color: #FFF8EC;
     padding: 80px 20px;
     text-align: center;
 }
 
 .contact-tag {
-    color: #E88B83;
+    color: #D99A4E;
     letter-spacing: 3px;
 }
 
 .contact-section h2 {
-    color: #FFF9F2;
+    color: #FFF8EC;
     font-family: Georgia, serif;
 }
 
 .contact-section h2 span {
-    color: #E88B83;
+    color: #D99A4E;
 }
 
 .contact-description {
-    color: #E5D8CA;
+    color: #EAD9C0;
 }
 
 .contact-cards {
@@ -2569,61 +2544,61 @@ nav a:hover {
 
 .contact-card {
     background: rgba(255, 249, 242, 0.09);
-    border: 1px solid #C9796C;
+    border: 1px solid #B9824F;
     border-radius: 12px;
     padding: 25px;
 }
 
 .contact-card h3 {
-    color: #F5B1A7;
+    color: #FFF1DA;
 }
 
 .contact-card p,
 .contact-card a {
-    color: #FFF9F2;
+    color: #FFF8EC;
 }
 
 .contact-icon {
-    color: #E88B83;
+    color: #D99A4E;
     font-size: 30px;
 }
 
 .contact-button {
     display: inline-block;
-    background: #D95759;
-    color: #FFF9F2;
+    background: #A65A24;
+    color: #FFF8EC;
     padding: 14px 25px;
     border-radius: 6px;
     text-decoration: none;
 }
 
 .contact-button:hover {
-    background: #C9796C;
+    background: #B9824F;
 }
 
 .contact-footer {
-    color: #E5D8CA;
+    color: #EAD9C0;
     margin-top: 55px;
 }
 
 .contact-footer span {
-    color: #E88B83;
+    color: #D99A4E;
 }
 
 /* Weather recommendation section */
 .weather-menu {
-    background: #F0E6D9;
-    color: #173C49;
+    background: #F5EADB;
+    color: #3B2316;
     padding: 65px 20px;
 }
 
 .weather-heading h2 {
-    color: #173C49;
+    color: #3B2316;
     font-family: Georgia, serif;
 }
 
 .weather-tag {
-    color: #D95759;
+    color: #A65A24;
     letter-spacing: 2px;
 }
 
@@ -2635,21 +2610,21 @@ nav a:hover {
 }
 
 .weather-btn {
-    background: #FFF9F2;
-    color: #173C49;
-    border: 1px solid #C9796C;
+    background: #FFF8EC;
+    color: #3B2316;
+    border: 1px solid #B9824F;
     border-radius: 12px;
     padding: 20px;
 }
 
 .weather-btn:hover {
-    background: #173C49;
-    color: #FFF9F2;
+    background: #3B2316;
+    color: #FFF8EC;
 }
 
 .weather-menu-display {
-    background: #E5D8CA;
-    border: 1px solid #D8B6A8;
+    background: #EAD9C0;
+    border: 1px solid #DDBF98;
     border-radius: 12px;
     padding: 30px;
     margin-top: 30px;
@@ -2657,21 +2632,21 @@ nav a:hover {
 
 /* Footer */
 footer {
-    background: #173C49;
-    color: #F0E6D9;
-    border-top: 2px solid #C9796C;
+    background: #3B2316;
+    color: #F5EADB;
+    border-top: 2px solid #B9824F;
 }
 
 /* Back to top */
 #backToTop {
-    background: #D95759;
-    color: #FFF9F2;
-    border: 1px solid #C9796C;
+    background: #A65A24;
+    color: #FFF8EC;
+    border: 1px solid #B9824F;
 }
 
 #backToTop:hover {
-    background: #173C49;
-    color: #FFF9F2;
+    background: #3B2316;
+    color: #FFF8EC;
 }
 
 /* Responsive layout */
@@ -2852,3 +2827,25 @@ footer {
         width: 210px;
     }
 }
+/* ===== Warm cafe readability fixes ===== */
+.cart-section h3 { color: #3B2316 !important; }
+
+#menuSearch {
+    background: #FFF8EC;
+    color: #3B2316;
+}
+
+.weather-heading p,
+.weather-welcome p { color: #6B442B; }
+
+.weather-welcome h3 { color: #8A4A1C; }
+
+.contact-section {
+    background:
+        linear-gradient(rgba(28, 17, 11, 0.82), rgba(28, 17, 11, 0.88)),
+        url("images/swadify-hero.png") center / cover no-repeat;
+}
+
+.contact-content { margin: 0 auto; }
+.contact-description { margin-left: auto; margin-right: auto; }
+#weather-result h3, #weather-result h4 { color: #8A4A1C; }
