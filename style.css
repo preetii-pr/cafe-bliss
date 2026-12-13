@@ -2708,7 +2708,147 @@ footer {
         width: 100%;
     }
 }
+/* SWADIFY HERO SECTION */
 
+.hero {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
 
+    background-image:
+        linear-gradient(
+            rgba(20, 15, 8, 0.35),
+            rgba(20, 15, 8, 0.50)
+        ),
+        url("images/swadify-hero.png");
 
- 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    overflow: hidden;
+}
+
+/* HERO CONTENT */
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+    padding: 30px;
+    color: #fff;
+}
+
+.hero-tag {
+    display: block;
+    color: #F4D28B;
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.hero-content h1 {
+    font-size: clamp(42px, 6vw, 78px);
+    font-family: Georgia, serif;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 span {
+    color: #E9B95B;
+}
+
+.hero-content p {
+    font-size: 19px;
+    line-height: 1.8;
+    color: #F5EBDD;
+    margin-bottom: 35px;
+}
+
+/* BUTTONS */
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-block;
+    padding: 15px 30px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: #D9A441;
+    color: #24170B;
+}
+
+.btn-primary:hover {
+    background: #F2CA78;
+    transform: translateY(-4px);
+}
+
+.btn-secondary {
+    border: 1px solid #E9C77D;
+    color: #fff;
+}
+
+.btn-secondary:hover {
+    background: #D9A441;
+    color: #24170B;
+}
+
+/* SCROLL INDICATOR */
+
+.hero-scroll {
+    position: absolute;
+    bottom: 25px;
+    color: #F4D28B;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+    .hero {
+        min-height: 85vh;
+        background-position: 55% center;
+    }
+
+    .hero-content {
+        padding: 20px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    .hero-tag {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        width: 210px;
+    }
+}
