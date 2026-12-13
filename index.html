@@ -67,29 +67,7 @@
 </section>
     
 </section>
-<!-- 360 Degree Virtual Cafe Tour -->
-<section id="virtual-tour" class="virtual-tour">
-    <div class="tour-heading">
-        <p class="tour-label">EXPLORE BREW HAVEN</p>
-        <h2>Take a 360° Café Tour</h2>
-        <p>
-            Look around, explore our space, and imagine
-            enjoying your favourite coffee.
-        </p>
-    </div>
 
-    <div class="tour-frame">
-        <div id="cafe-panorama"
-             role="region"
-             aria-label="Interactive 360 degree cafe panorama">
-            Loading virtual tour...
-        </div>
-
-        <div class="tour-hint">
-            ↔ Drag to explore · Pinch to zoom
-        </div>
-    </div>
-</section>
 
 <!-- ===== Menu Introduction ===== -->
 <section id="menu" class="menu">
@@ -756,28 +734,7 @@ localStorage.setItem(
 });
 </script>
 <script>
-    // Start the Brew Haven 360-degree tour
-    const cafeTour = pannellum.viewer("cafe-panorama", {
-        type: "equirectangular",
-
-        // Your 360-degree image
-        panorama: "images/cafe-360.png.jpeg",
-
-        autoLoad: true,
-        autoRotate: -2,
-        autoRotateInactivityDelay: 2000,
-        autoRotateStopDelay: 5000,
-
-        showControls: true,
-        mouseZoom: true,
-        keyboardZoom: true,
-        draggable: true,
-
-        compass: false,
-        hfov: 100,
-        minHfov: 50,
-        maxHfov: 120
-    });
+    
     // BREW HAVEN ACCOUNT POPUP
 
 const bhModal = document.getElementById("bh-account-modal");
