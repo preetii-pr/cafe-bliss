@@ -17,29 +17,121 @@ input,select{padding:9px;border:1px solid #bbb;border-radius:8px;font-size:16px;
 </style>
 </head>
 <body>
-<main>
-<h1 id="title">Swadify</h1>
-<section>
-  <h2>Who's at the table?</h2>
-  <input id="name" placeholder="Friend's name" maxlength="20"> <button id="addName">Add</button>
-  <p id="people"></p>
-</section>
-<section>
-  <h2>Menu</h2>
-  <p>Ordering for <select id="who"><option>Shared</option></select></p>
-  <div id="menu"></div>
-</section>
-<section>
-  <h2>Order</h2>
-  <div id="cart"></div>
-  <h2 style="margin-top:14px">Bill split</h2>
-  <div id="split"></div>
-</section>
-<section>
-  <h2>Table QR code</h2>
-  <p>Scan to open this table's order page.</p>
-  <div id="qr"></div>
-</section>
+<main class="swadify-app">
+
+  <header class="page-header">
+    <p class="brand-label">SWADIFY</p>
+    <h1 id="title">Smart Table Ordering</h1>
+    <p>Different tastes. One smarter table.</p>
+  </header>
+
+  <!-- 01. TABLE MEMBERS -->
+  <section class="order-section">
+    <h2>01. Your Table</h2>
+    <p>Add friends who are ordering with you.</p>
+
+    <div class="member-input">
+      <input id="name" placeholder="Friend's name" maxlength="20">
+      <button id="addName">Add Member</button>
+    </div>
+
+    <p id="people"></p>
+  </section>
+
+  <!-- 02. GROUP INTELLIGENCE -->
+  <section class="order-section intelligence-section">
+    <span class="feature-label">SMART FEATURE</span>
+    <h2>02. Group Intelligence</h2>
+
+    <p>Let SWADIFY find a meal combination that works for everyone.</p>
+
+    <label class="intelligence-toggle">
+      <input type="checkbox" id="intelligenceToggle">
+      Enable Group Intelligence
+    </label>
+
+    <div id="intelligencePanel" hidden>
+
+      <h3>Your Food Preferences</h3>
+
+      <label for="preferenceMember">Select Member</label>
+      <select id="preferenceMember">
+        <option value="">Choose a member</option>
+      </select>
+
+      <label for="memberBudget">Individual Budget (₹)</label>
+      <input id="memberBudget" type="number" min="1" placeholder="e.g. 300">
+
+      <label for="cuisine">Preferred Cuisine</label>
+      <select id="cuisine">
+        <option value="">Choose cuisine</option>
+        <option value="Indian">Indian</option>
+        <option value="Chinese">Chinese</option>
+        <option value="Italian">Italian</option>
+        <option value="Continental">Continental</option>
+        <option value="Any">Anything</option>
+      </select>
+
+      <label for="spice">Spice Preference</label>
+      <select id="spice">
+        <option value="">Choose preference</option>
+        <option value="Mild">Mild</option>
+        <option value="Medium">Medium</option>
+        <option value="Hot">Hot</option>
+      </select>
+
+      <label for="dietary">Dietary Preference</label>
+      <select id="dietary">
+        <option value="">Choose preference</option>
+        <option value="Vegetarian">Vegetarian</option>
+        <option value="Vegan">Vegan</option>
+        <option value="Eggetarian">Eggetarian</option>
+        <option value="No restriction">No restriction</option>
+      </select>
+
+      <button id="savePreferences">Save Preferences</button>
+
+      <div id="preferenceMessage"></div>
+
+      <button id="generateRecommendations">
+        Find Our Best Meal Combination
+      </button>
+
+      <div id="recommendations"></div>
+
+    </div>
+  </section>
+
+  <!-- 03. MENU -->
+  <section class="order-section">
+    <h2>03. Menu</h2>
+
+    <p>Ordering for
+      <select id="who">
+        <option>Shared</option>
+      </select>
+    </p>
+
+    <div id="menu"></div>
+  </section>
+
+  <!-- 04. ORDER AND BILL -->
+  <section class="order-section">
+    <h2>04. Your Order</h2>
+
+    <div id="cart"></div>
+
+    <h2 class="bill-heading">Bill Split</h2>
+    <div id="split"></div>
+  </section>
+
+  <!-- 05. QR CODE -->
+  <section class="order-section">
+    <h2>05. Table QR Code</h2>
+    <p>Scan to open this table's order page.</p>
+    <div id="qr"></div>
+  </section>
+
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
@@ -57,9 +149,27 @@ function row(box, text, label, action) {
   if (label) { const b = document.createElement("button"); b.textContent = label; b.onclick = action; d.append(b); }
   box.append(d);
 }
+function updateMemberSelector() {
+    const selector = document.getElementById("preferenceMember");
+
+    if (!selector) return;
+
+    const selectedMember = selector.value;
+
+    selector.replaceChildren(
+        new Option("Choose a member", ""),
+        ...data.people.map(person => new Option(person, person))
+    );
+
+    if (data.people.includes(selectedMember)) {
+        selector.value = selectedMember;
+    }
+}
+
 function render() {
   try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
   $("people").textContent = data.people.join(", ");
+  updateMemberSelector();
   const chosen = $("who").value;
   $("who").replaceChildren(...["Shared", ...data.people].map(n => new Option(n)));
   $("who").value = chosen || "Shared";
