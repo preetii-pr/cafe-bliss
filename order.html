@@ -33,6 +33,7 @@ input,select{padding:9px;border:1px solid #bbb;border-radius:8px;font-size:16px;
     <div class="member-input">
       <input id="name" placeholder="Friend's name" maxlength="20">
       <button id="addName">Add Member</button>
+      <button id="clearAll" type="button">Clear All</button>
     </div>
 
     <p id="people"></p>
@@ -193,6 +194,13 @@ $("addName").onclick = () => {
   const n = $("name").value.trim();
   if (n && n !== "Shared" && !data.people.includes(n)) data.people.push(n);
   $("name").value = ""; render();
+};
+$("clearAll").onclick = () => {
+  if (!confirm("Remove all members?")) return;
+  data.people = [];
+  data.items.forEach(i => i.who = "Shared");
+  $("who").value = "Shared";
+  render();
 };
 MENU.forEach(([name, price]) => row($("menu"), `${name} ₹${price}`, "Add",
   () => { data.items.push({name, price, who: $("who").value}); render(); }));
