@@ -141,8 +141,15 @@ const MENU = [["Cappuccino",149],["Iced Caramel Latte",179],["Cafe Mocha",169],[
   ["Chocolate Cake",149],["Butter Croissant",129],["Cheesecake",179],["Chocolate Brownie",139]];
 const table = new URLSearchParams(location.search).get("table") || "1";
 const KEY = "swadify-table-" + table;
-let data = {people: [], items: []};
-try { data = JSON.parse(localStorage.getItem(KEY)) || data; } catch (e) {}
+let data = {people: [], items: [], preferences: {}};
+
+try {
+  data = JSON.parse(localStorage.getItem(KEY)) || data;
+} catch (e) {}
+
+data.people = data.people || [];
+data.items = data.items || [];
+data.preferences = data.preferences || {};
 const $ = id => document.getElementById(id);
 function row(box, text, label, action) {
   const d = document.createElement("div"), s = document.createElement("span");
@@ -166,6 +173,70 @@ function updateMemberSelector() {
         selector.value = selectedMember;
     }
 }
+function loadMemberPreferences() {
+  const member = $("preferenceMember").value;
+
+  const saved = data.preferences[member];
+
+  $("memberBudget").value = saved ? saved.budget : "";
+  $("cuisine").value = saved ? saved.cuisine : "";
+  $("spice").value = saved ? saved.spice : "";
+  $("dietary").value = saved ? saved.dietary : "";
+
+  $("preferenceMessage").textContent = "";
+}
+
+$("preferenceMember").addEventListener(
+  "change",
+  loadMemberPreferences
+);
+$("intelligenceToggle").addEventListener("change", () => {
+  $("intelligencePanel").hidden =
+    !$("intelligenceToggle").checked;
+});
+
+$("savePreferences").onclick = () => {
+  const member = $("preferenceMember").value;
+  const budget = Number($("memberBudget").value);
+  const cuisine = $("cuisine").value;
+  const spice = $("spice").value;
+  const dietary = $("dietary").value;
+
+  if (!member) {
+    $("preferenceMessage").textContent =
+      "Please select a member first.";
+    return;
+  }
+
+  if (!Number.isFinite(budget) || budget <= 0) {
+    $("preferenceMessage").textContent =
+      "Please enter a valid budget.";
+    return;
+  }
+
+  if (!cuisine || !spice || !dietary) {
+    $("preferenceMessage").textContent =
+      "Please complete all food preferences.";
+    return;
+  }
+
+  data.preferences[member] = {
+    budget,
+    cuisine,
+    spice,
+    dietary
+  };
+
+  try {
+    localStorage.setItem(KEY, JSON.stringify(data));
+
+    $("preferenceMessage").textContent =
+      "Preferences saved successfully!";
+  } catch (e) {
+    $("preferenceMessage").textContent =
+      "Unable to save preferences.";
+  }
+};
 
 function render() {
   try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
